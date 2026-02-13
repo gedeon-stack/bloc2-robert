@@ -8,6 +8,14 @@ class Imprimante extends EquipementReseau {
     private bool $estCouleur ;
 
     public function __construct(string $typeParam, bool $estCouleurParam, string $ipParam, string $hostnameParam ){
+<<<<<<< HEAD
+=======
+        if (!Validator::isPrinterTypeValid($typeParam)) {
+
+            // Si l'IP est pourrie, on lance une Exception (une erreur fatale contrôlée)
+            throw new \Exception("Type d’imprimante non supporté : Le type  '$typeParam' n'est pas valide !");
+        }
+>>>>>>> 8b45384ec0ad0ee109ea85da78c2932cbbd9ef76
         $this->type = $typeParam ;
         $this->estCouleur = $estCouleurParam ;
 

@@ -15,6 +15,26 @@ class EquipementReseau
     public function __construct(string $hostname, string $ip)
     {
 
+<<<<<<< HEAD
+=======
+        // ÉTAPE 1 : Validation défensive
+        // Avant même d'assigner quoi que ce soit, on vérifie !
+        if (!Validator::isIpValid($ip)) {
+
+            // Si l'IP est pourrie, on lance une Exception (une erreur fatale contrôlée)
+            throw new \Exception("ERREUR DE SÉCURITÉ : L'IP '$ip' n'est pas valide !");
+        }
+
+        if (!Validator::isHostnameValid($hostname)) {
+            // Si l'IP est pourrie, on lance une Exception (une erreur fatale contrôlée)
+            throw new \Exception("ERREUR DE SÉCURITÉ : Le nom '$hostname' n'est pas valide !");
+        }
+
+
+
+
+
+>>>>>>> 8b45384ec0ad0ee109ea85da78c2932cbbd9ef76
         $this->hostname = $hostname;
         $this->ip = $ip;
     }
